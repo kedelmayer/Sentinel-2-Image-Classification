@@ -17,10 +17,11 @@ sentinel_2_image_classification/
 ├── model.py                  # Core image classification model [Work in Progress].
 ├── demo1.py                  # Data Preparation and Feature Extraction demonstration.
 ├── demo2.py                  # Model Performance Evaluation demonstration.
-├── demo3.py                  # Association Analysis, Deep Learning, and LLM-Based Classification demonstration.
+├── demo3.py                  # Association Analysis, Deep Learning, and LLM-Based Text Classification demonstration.
+├── demo4.py                  # Clustering Analysis demonstration.
 ├── config.json               # Model configuration file, used to adjust randomly chosen class sets.
 ├── EuroSAT_RGB               # Extracted satellite data, classified into folders.
-├── text                      # Sample tweet and transaction data, used for demonstrations.
+├── text                      # Sample tweet data, used in the demos to display machine learning concepts with text.
 ├── requirements.txt
 └── README.md
 ```
@@ -40,6 +41,7 @@ sentinel_2_image_classification/
 ├── demo1.py
 ├── demo2.py
 ├── demo3.py
+├── demo4.py
 ├── model.py
 ├── README.md
 └── requirements.txt                  
@@ -94,3 +96,7 @@ The core model is accompanied by several demo modules showcasing different machi
 - **Association Rule Mining:** Association rules are generated for a given transaction dataset. The effect of changing the minimum support and minimum confidence parameters on the amount of rules generated is compared using a heatmap.
 - **Image Classification Using CNN:** An image classification model for the classes Annual Crop, Forest, Residential, and River is constructed using two convolutional layers, two max pooling layer, and a neural network with 16 hidden nodes. To examine the effect of the convolutional layers on model accuracy, two new models are created, with the number of filters in the second convolutional layer being replaced with 4 and 16. The accuracies for all three models are then compared.
 - **Multi-Label Text Classification Using BERT:** The BERT model for text emotion classification is fine-tuned for the text training dataset over 5 epochs. The fine-tuned model is evaluated on the test set using exact-match accuracy, at-least-one-label accuracy, and micro-averaged F1 score.
+### Demo 4: Clustering Analysis
+- **Feature Extraction and Dimension Reduction:** Features are extracted from the last convolution layer of ResNet18 for the first 50 images from the AnnualCrop, Forest, Residential, and River classes. The dataset is then dimensionally reduced to 2D using Princpal Component Analysis.
+- **Clustering Algorithm Analysis:** The dataset is clustered using K-means, K-means++, bisecting K-means, spectral clustering, DBSCAN, and heirarchical clustering by single link, complete link, group average, Ward's method. The cluster predictions using these methods are visualized using colord scatter plots.
+- **Clustering Evaluation:** Each clustering method was analyzed and ranked by Folkes-Mallows and Silhouette score to determine the best clustering algorithm.
